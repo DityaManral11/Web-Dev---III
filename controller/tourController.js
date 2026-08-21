@@ -24,4 +24,20 @@ const getTourByIdQuery = (req, res) => {
     return res.json(tours);
 };
 
-module.exports = { getAllTours, getTourById, getTourByIdQuery   };
+const saveTours = (req, res) => {
+    const tours = req.body;
+    tourModel.save(tours);
+    res.status(201).json({ message: 'Tours saved successfully' });
+};
+
+const updateTour = (req, res) => {
+    const id = parseInt(req.params.id);
+    const updatedTour = req.body;
+    const tour = tourModel.updateTour(id, updatedTour);
+    if (!tour) {
+        return res.status(404).json({ message: 'Tour not found' });
+    }
+    return res.json(tour);
+};
+
+module.exports = { getAllTours, getTourById, getTourByIdQuery, saveTours, updateTour };
