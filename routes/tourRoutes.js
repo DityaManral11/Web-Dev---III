@@ -15,4 +15,6 @@ router.post('/tours/', tourController.saveTours);
 
 router.put('/tours/:id', tourController.updateTour);
 
+router.delete('/tours/:id', tourController.deleteTourbyID);
+
 module.exports = router;

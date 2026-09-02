@@ -40,4 +40,13 @@ const updateTour = (req, res) => {
     return res.json(tour);
 };
 
-module.exports = { getAllTours, getTourById, getTourByIdQuery, saveTours, updateTour };
+const deleteTourbyID = (req, res) => {
+    const id = parseInt(req.params.id);
+    const deletedTour = tourModel.deleteTour(id);
+    if(!deletedTour){
+        return res.status(404).json({ message: 'Tour not found' });
+    }
+    return res.json({ message: 'Tour deleted successfully', deletedTour });
+}
+
+module.exports = { getAllTours, getTourById, getTourByIdQuery, saveTours, updateTour, deleteTourbyID };
